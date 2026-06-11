@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2f7f9;          /* tyai-bg, 站內底色 */
+  --foreground: #1a1a1a;          /* body 文字色, 接近黑非純黑 */
+}
+
+@theme inline {
+  /* ===== tyai-clone 色票 token (T1 範圍) =====
+   * 為什麼寫這不寫 tailwind.config.ts:
+   *   Tailwind 4 + create-next-app 16.x 預設走 zero-config 路線,
+   *   @theme inline 直接把 CSS variables 暴露成 utility class。
+   *   bg-tyai-blue / text-tyai-cyan / border-tyai-teal 自動可用。 */
+  --color-tyai-blue:   #13438D;   /* 主色, navbar 底 / ModuleTitle 文字 / 連結 */
+  --color-tyai-teal:   #00ad8f;   /* hover 強調 / 副色 */
+  --color-tyai-cyan:   #05BCE9;   /* 二層選單底 / icon 強調 */
+  --color-tyai-footer: #10335B;   /* footer 底, 比 tyai-blue 略深 */
+  --color-tyai-bg:     #f2f7f9;   /* 站內底色 */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--color-tyai-bg);
+  color: var(--foreground);
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Microsoft JhengHei", "PingFang TC", Arial, Helvetica,
+    sans-serif;
+}
